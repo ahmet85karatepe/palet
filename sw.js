@@ -1,12 +1,17 @@
 // Palet servis çalışanı: uygulamayı cihazda önbelleğe alır (internetsiz çalışma)
 // ve yeni sürüm yayınlandığında güncellemeyi kullanıcı onayıyla etkinleştirir.
-const VERSION = '1.3.1';
+const VERSION = '1.3.2';
 const CACHE = 'palet-' + VERSION;
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'].concat(["./gorseller/doga-sonbahar-koprusu.png"]);
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
+// Görseller: biri eksik olsa bile güncelleme başarısız olmasın diye tek tek ve hatası yok sayılarak önbelleğe alınır
+const OPTIONAL = ["./doga-sonbahar-koprusu.png"];
 
 self.addEventListener('install', event => {
   // Yeni sürüm indirilir ama kullanıcı "Güncelle"ye basana kadar beklemede kalır.
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS.map(u => new Request(u, { cache: 'reload' })))));
+  event.waitUntil(caches.open(CACHE).then(cache => Promise.all([
+    cache.addAll(ASSETS.map(u => new Request(u, { cache: 'reload' }))),
+    ...OPTIONAL.map(u => cache.add(new Request(u, { cache: 'reload' })).catch(() => null))
+  ])));
 });
 
 self.addEventListener('activate', event => {
