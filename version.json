@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
-  "notes": "İlk sürüm: 18 resim, 4K fotoğraf boyama, oyun sistemi",
+  "version": "1.1.0",
+  "notes": "Parmakla yakınlaştırma, basılı tutunca renk seçme, otomatik renk sayısı, gerçek fotoğraf renkleri, fotoğraf eserleri kaydediliyor",
   "date": "2026-12-14"
 }

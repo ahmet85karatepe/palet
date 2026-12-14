@@ -1,6 +1,6 @@
 // Palet servis çalışanı: uygulamayı cihazda önbelleğe alır (internetsiz çalışma)
 // ve yeni sürüm yayınlandığında güncellemeyi kullanıcı onayıyla etkinleştirir.
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const CACHE = 'palet-' + VERSION;
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
