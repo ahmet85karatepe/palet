@@ -1,5 +1,5 @@
 {
-  "version": "1.7.0",
-  "notes": "Keskin çizgiler: çizim görsellerindeki siyah kontur çizgileri artık orijinalden birebir basılıyor, çizgilerle çevrili her parça tek alan; kenarlar yakınlaşınca da dümdüz",
+  "version": "1.4.5",
+  "notes": "Siyah çizgiler artık vektör (yakınlaşınca piksel yok), renk taşması yok; alan boyanınca çizgisi kaybolur",
   "date": "2026-12-15"
 }
