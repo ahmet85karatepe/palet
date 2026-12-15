@@ -1,5 +1,5 @@
 {
-  "version": "1.6.0",
-  "notes": "Birlikte Boya: arkadaşınla aynı resmi aynı anda, çevrimiçi boya",
+  "version": "1.7.0",
+  "notes": "Keskin çizgiler: çizim görsellerindeki siyah kontur çizgileri artık orijinalden birebir basılıyor, çizgilerle çevrili her parça tek alan; kenarlar yakınlaşınca da dümdüz",
   "date": "2026-12-15"
 }
