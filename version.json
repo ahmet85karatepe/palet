@@ -1,5 +1,5 @@
 {
-  "version": "1.4.5",
-  "notes": "Siyah çizgiler artık vektör (yakınlaşınca piksel yok), renk taşması yok; alan boyanınca çizgisi kaybolur",
+  "version": "1.4.6",
+  "notes": "Kenarlar düzeltildi: 1.6 boyama düzeni, yakınlaşınca da dümdüz çizgiler",
   "date": "2026-12-15"
 }
