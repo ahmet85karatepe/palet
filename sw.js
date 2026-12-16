@@ -1,17 +1,52 @@
 // Palet servis çalışanı: uygulamayı cihazda önbelleğe alır (internetsiz çalışma)
 // ve yeni sürüm yayınlandığında güncellemeyi kullanıcı onayıyla etkinleştirir.
-const VERSION = '1.4.7';
+const VERSION = '1.4.8';
 const CACHE = 'palet-' + VERSION;
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
-// Görseller: biri eksik olsa bile güncelleme başarısız olmasın diye tek tek ve hatası yok sayılarak önbelleğe alınır
-const OPTIONAL = ["./doga-gol-kulubesi.png", "./doga-japon-bahcesi.jpeg", "./doga-kuzey-isiklari.jpeg", "./doga-mantar-evleri.jpeg", "./doga-mantar-koyu.jpeg", "./doga-mercan-resifi.jpeg", "./doga-sonbahar-koprusu.png", "./hayvan-deniz-kaplumbagalari.jpeg", "./hayvan-papagan.jpeg", "./mimari-karanlik-kale.jpeg", "./mimari-ucan-sato.jpeg", "./mimari-venedik-kanali.jpeg", "./uzay-gunes-ve-ay.jpeg"];
+// Görseller: biri eksik olsa bile güncelleme başarısız olmasın diye tek tek ve hatası yok sayılarak önbelleğe alınır.
+// Adresteki ?h= içerik özetidir: dosya değişmediyse önceki sürümden alınır, yeniden indirilmez.
+const OPTIONAL = ["./doga-gol-kulubesi.png?h=fd54a63461", "./doga-japon-bahcesi.jpeg?h=8ad6700ebc", "./doga-kuzey-isiklari.jpeg?h=953bb43b07", "./doga-mantar-evleri.jpeg?h=73d925c86e", "./doga-mantar-koyu.jpeg?h=a078b8c4e2", "./doga-mercan-resifi.jpeg?h=f121925b04", "./doga-sonbahar-koprusu.png?h=12e9a13c30", "./hayvan-deniz-kaplumbagalari.jpeg?h=c5f68597ff", "./hayvan-papagan.jpeg?h=4b2d6198c1", "./mimari-karanlik-kale.jpeg?h=cb059979cb", "./mimari-ucan-sato.jpeg?h=99cb7f1e3a", "./mimari-venedik-kanali.jpeg?h=ab909a456e", "./uzay-gunes-ve-ay.jpeg?h=1b5131f107"];
+const SIZES = {"./": 476131, "./index.html": 476131, "./manifest.webmanifest": 648, "./icon-180.png": 2843, "./icon-192.png": 2967, "./icon-512.png": 9232, "./doga-gol-kulubesi.png?h=fd54a63461": 5340084, "./doga-japon-bahcesi.jpeg?h=8ad6700ebc": 3247173, "./doga-kuzey-isiklari.jpeg?h=953bb43b07": 2216894, "./doga-mantar-evleri.jpeg?h=73d925c86e": 3103267, "./doga-mantar-koyu.jpeg?h=a078b8c4e2": 2421919, "./doga-mercan-resifi.jpeg?h=f121925b04": 2869301, "./doga-sonbahar-koprusu.png?h=12e9a13c30": 4702956, "./hayvan-deniz-kaplumbagalari.jpeg?h=c5f68597ff": 2356978, "./hayvan-papagan.jpeg?h=4b2d6198c1": 2381281, "./mimari-karanlik-kale.jpeg?h=cb059979cb": 2561142, "./mimari-ucan-sato.jpeg?h=99cb7f1e3a": 1828241, "./mimari-venedik-kanali.jpeg?h=ab909a456e": 2343380, "./uzay-gunes-ve-ay.jpeg?h=1b5131f107": 2081766}; // dosya → bayt (ilerleme yüzdesi için)
+
+// İndirme ilerlemesi: açık uygulama pencerelerine "%42 · 7,1 / 17 MB" bilgisini gönderir
+const progress = { type: 'sw-progress', done: 0, total: Object.values(SIZES).reduce((a, b) => a + b, 0), reused: 0, version: VERSION };
+let lastSent = 0;
+async function report(force) {
+  const now = Date.now(); if (!force && now - lastSent < 150) return; lastSent = now;
+  const list = await self.clients.matchAll({ includeUncontrolled: true, type: 'window' });
+  for (const c of list) c.postMessage({ ...progress });
+}
+async function fromOld(url) {
+  for (const k of await caches.keys()) if (k !== CACHE && k.startsWith('palet-')) {
+    const c = await caches.open(k), hit = (await c.match(url)) || (await c.match(url.split('?')[0])); // eski sürümler özetsiz adla saklıyordu
+    if (hit) return hit;
+  }
+  return null;
+}
+async function fetchInto(cache, url, required) {
+  const size = SIZES[url] || 0;
+  if (url.includes('?h=')) { const old = await fromOld(url); if (old) { await cache.put(url, old); progress.done += size; progress.reused += size; report(); return; } }
+  try {
+    const res = await fetch(new Request(url, { cache: 'reload' }));
+    if (!res.ok) throw new Error(url + ' ' + res.status);
+    let got = 0;
+    if (res.body && res.body.getReader) {
+      const reader = res.body.getReader(), chunks = [];
+      for (;;) { const { done, value } = await reader.read(); if (done) break; chunks.push(value); got += value.length; progress.done += value.length; report(); }
+      if (size > got) progress.done += size - got; // sıkıştırma farkı: yüzde %100'e ulaşsın
+      await cache.put(url, new Response(new Blob(chunks), { headers: { 'Content-Type': res.headers.get('Content-Type') || 'application/octet-stream' } }));
+    } else { await cache.put(url, res); progress.done += size; }
+    report();
+  } catch (e) { if (required) throw e; progress.done += size; }
+}
 
 self.addEventListener('install', event => {
   // Yeni sürüm indirilir ama kullanıcı "Güncelle"ye basana kadar beklemede kalır.
-  event.waitUntil(caches.open(CACHE).then(cache => Promise.all([
-    cache.addAll(ASSETS.map(u => new Request(u, { cache: 'reload' }))),
-    ...OPTIONAL.map(u => cache.add(new Request(u, { cache: 'reload' })).catch(() => null))
-  ])));
+  event.waitUntil(caches.open(CACHE).then(async cache => {
+    await Promise.all(ASSETS.map(u => fetchInto(cache, u, true)));
+    for (let i = 0; i < OPTIONAL.length; i += 3) await Promise.all(OPTIONAL.slice(i, i + 3).map(u => fetchInto(cache, u, false)));
+    progress.done = progress.total; await report(true);
+  }));
 });
 
 self.addEventListener('activate', event => {
@@ -24,6 +59,7 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('message', event => {
   if (event.data === 'SKIP_WAITING') self.skipWaiting();
+  if (event.data === 'PROGRESS?') report(true);
 });
 
 self.addEventListener('fetch', event => {

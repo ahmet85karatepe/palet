@@ -1,5 +1,5 @@
 {
-  "version": "1.4.7",
-  "notes": "Birlikte Boya yenilendi: arka plana alınca kopmaz, otomatik yeniden bağlanır, sesli sohbet; yarım boyamaları silme; Bitti klasörü; daha az ısınma",
-  "date": "2026-12-16"
+  "version": "1.4.8",
+  "notes": "Hesap ve arkadaşlar: kullanıcı adıyla hesap, arkadaş ekleme, katılma isteği, çevrimiçi durumu, mesajlaşma; güncelleme yüzdesi; daha az ısınma; kütüphane düzeni",
+  "date": "2026-12-17"
 }
