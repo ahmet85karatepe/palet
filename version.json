@@ -1,5 +1,5 @@
 {
-  "version": "1.4.6",
-  "notes": "Kenarlar düzeltildi: 1.6 boyama düzeni, yakınlaşınca da dümdüz çizgiler",
-  "date": "2026-12-15"
+  "version": "1.4.7",
+  "notes": "Birlikte Boya yenilendi: arka plana alınca kopmaz, otomatik yeniden bağlanır, sesli sohbet; yarım boyamaları silme; Bitti klasörü; daha az ısınma",
+  "date": "2026-12-16"
 }
