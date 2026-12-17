@@ -1,6 +1,6 @@
 {
-  "version": "1.4.20",
-  "notes": "Çizgiler temizlendi: kesik/renkli taşan çizgiler ve pikselleşme giderildi.",
+  "version": "1.4.21",
+  "notes": "Resimsi görsellerdeki anlamsız çizgi parçaları temizlendi.",
   "date": "2026-12-18",
-  "size": 141508241
+  "size": 140020113
 }
