@@ -1,5 +1,6 @@
 {
-  "version": "1.4.16",
-  "notes": "Boyarken beyaz kalan boşluklar giderildi; çizgiye yakın dokunuşlar artık kabul ediliyor; Apple Pencil ile kaydırma; takılı kalan parmak/zoom sorunu düzeltildi.",
-  "date": "2026-12-17"
+  "version": "1.4.17",
+  "notes": "Güncelleme artık birkaç saniyede bitiyor (resimler ilk açılışta iniyor). Güncelleme ekranında toplam boyut görünüyor.",
+  "date": "2026-12-17",
+  "size": 145513509
 }
