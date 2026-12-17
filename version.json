@@ -1,5 +1,5 @@
 {
-  "version": "1.4.15",
-  "notes": "34 resim yenilendi: siyah çizgiler hazır basılı, gözler ve yüzler eksiksiz, daha temiz renkler. Güncelleme ekranı artık yalnızca indirilecek miktarı gösteriyor.",
+  "version": "1.4.16",
+  "notes": "Boyarken beyaz kalan boşluklar giderildi; çizgiye yakın dokunuşlar artık kabul ediliyor; Apple Pencil ile kaydırma; takılı kalan parmak/zoom sorunu düzeltildi.",
   "date": "2026-12-17"
 }
