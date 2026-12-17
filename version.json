@@ -1,6 +1,6 @@
 {
-  "version": "1.4.19",
-  "notes": "Aydınlatma Metni onay kutusu sadeleştirildi.",
-  "date": "2026-12-17",
-  "size": 145585231
+  "version": "1.4.20",
+  "notes": "Çizgiler temizlendi: kesik/renkli taşan çizgiler ve pikselleşme giderildi.",
+  "date": "2026-12-18",
+  "size": 141508241
 }
