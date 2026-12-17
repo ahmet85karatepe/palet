@@ -1,6 +1,6 @@
 {
-  "version": "1.4.17",
-  "notes": "Güncelleme artık birkaç saniyede bitiyor (resimler ilk açılışta iniyor). Güncelleme ekranında toplam boyut görünüyor.",
+  "version": "1.4.18",
+  "notes": "Çizgili (2.0) ve Classic resimler ayrı; resme dokununca önizleme kartı, favori ve beğeni; minik parçalar otomatik boyanıyor; oyun ekranında mesaj kutusu; Aydınlatma Metni; daha az ısınma.",
   "date": "2026-12-17",
-  "size": 145513509
+  "size": 145585269
 }
