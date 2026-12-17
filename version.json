@@ -1,5 +1,5 @@
 {
-  "version": "1.4.14",
-  "notes": "34 yeni stüdyo kalitesinde vektör resim (90-95 renk, 2000+ parça). Resimler yalnızca açılınca yükleniyor, uygulama hızlı açılıyor.",
+  "version": "1.4.15",
+  "notes": "34 resim yenilendi: siyah çizgiler hazır basılı, gözler ve yüzler eksiksiz, daha temiz renkler. Güncelleme ekranı artık yalnızca indirilecek miktarı gösteriyor.",
   "date": "2026-12-17"
 }
