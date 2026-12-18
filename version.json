@@ -1,6 +1,6 @@
 {
-  "version": "1.4.23",
-  "notes": "Renkler ve çizgiler orijinale çok daha yakın (yanlış siyah çizgiler ve kaybolan detaylar düzeltildi); 4 yeni resim; resimler indirilebiliyor, indirilenler anında açılıyor; boyamalar asla silinmiyor; beyaz kalan minik noktalar giderildi; açılışta takılma ve ısınma giderildi.",
+  "version": "1.4.24",
+  "notes": "4 yeni resim: Parkta Piknik, Ateşli Witcher, Laboratuvar Portalı, Kokpitte Macera.",
   "date": "2026-12-19",
-  "size": 237715288
+  "size": 254774759
 }
