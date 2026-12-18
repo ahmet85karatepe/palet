@@ -1,6 +1,6 @@
 {
-  "version": "1.4.22",
-  "notes": "Her resim tek kartta: resme dokun, 2.0 ya da Classic olarak boyamayı seç. Kar leoparı, papağan gibi desenli resimlerde koyu kısımlar artık çizgi değil, boyanacak alan. Sürükleyince yanlışlıkla koca bölge dolmuyor.",
-  "date": "2026-12-18",
-  "size": 140182259
+  "version": "1.4.23",
+  "notes": "Renkler ve çizgiler orijinale çok daha yakın (yanlış siyah çizgiler ve kaybolan detaylar düzeltildi); 4 yeni resim; resimler indirilebiliyor, indirilenler anında açılıyor; boyamalar asla silinmiyor; beyaz kalan minik noktalar giderildi; açılışta takılma ve ısınma giderildi.",
+  "date": "2026-12-19",
+  "size": 237715288
 }
