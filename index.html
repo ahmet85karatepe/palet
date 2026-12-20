@@ -531,6 +531,17 @@
     background:var(--surface2); color:var(--text); box-shadow:inset 0 0 0 1px var(--line), 0 8px 20px #0006; }
   .rok.sol { left:6px; } .rok.sag { right:6px; }
   body.gunduz .rkart .rimg { box-shadow:0 14px 36px #6b4a2a26; } body.gunduz .rok { box-shadow:inset 0 0 0 1px var(--line), 0 8px 20px #6b4a2a22; }
+
+  /* ---------- Kategoriler: yan yana kaydırmalı şerit ---------- */
+  .serit { position:relative; margin:22px 0 8px; }
+  #chips.tiles { display:flex; grid-template-columns:none; gap:12px; margin:0; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory;
+    scroll-behavior:smooth; -webkit-overflow-scrolling:touch; scrollbar-width:none; padding:4px 2px 8px; overscroll-behavior-x:contain;
+    -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+            mask-image:linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%); }
+  #chips.tiles::-webkit-scrollbar { display:none; }
+  #chips .tile { flex:0 0 clamp(108px, 22vw, 136px); scroll-snap-align:start; padding:16px 10px; }
+  .serok { top:calc(50% - 22px); }
+  .serok.sol { left:-14px; } .serok.sag { right:-14px; }
   @media (hover:none) { .rok { display:none; } }
 </style>
 </head>
@@ -553,7 +564,7 @@
   <div class="hud" id="hud"></div>
   <div class="wrap">
     <section id="rastgele" class="hidden"></section>
-    <div class="tiles" id="chips"></div>
+    <div class="serit"><button class="rok sol serok" id="seritSol" aria-label="Önceki">‹</button><div class="tiles" id="chips"></div><button class="rok sag serok" id="seritSag" aria-label="Sonraki">›</button></div>
     <div id="libContent"></div>
   </div>
 </div>
@@ -968,10 +979,10 @@ const SVG_FILES = [{"name": "doga-denizalti-macerasi", "title": "Denizaltı Mace
 // Şablonların bir önceki yayınlanmış hâli: sürüme sabitlenmemiş eski yarım boyamalar bununla devam eder
 const ONCEKI = {};
 // Son güncellemeyle gelen görseller: kartlarında YENİ yazar
-const YENI = new Set(["doga-denizalti-macerasi", "hayvan-kaplumbaga-ve-harabeler", "mimari-firin-sokagi", "ozel-buz-ejderhasi", "ozel-gol-macerasi", "ozel-havuz-basinda", "ozel-iskelede-yaz", "ozel-kamp-atesi", "ozel-plajda-bir-gun", "ozel-portal-macerasi", "ozel-sahil-keyfi", "ozel-sahilde-spor-araba", "ozel-supurgeli-mac", "uzay-roket-firlatma"]);
+const YENI = new Set([]);
 const isNew = it => !!it && YENI.has(it.key.slice(it.key.indexOf(':') + 1));
 const ARTS = [];
-const APP_VERSION = '1.4.27';
+const APP_VERSION = '1.4.28';
 </script>
 <script>
 'use strict';
@@ -2293,6 +2304,17 @@ function rgOlaylar(sahne) {
   sahne.addEventListener('pointerup', bit); sahne.addEventListener('pointercancel', bit);
   addEventListener('resize', () => rgYerles(false));
 }
+// şerit okları (fareyle kullanım): bir ekran genişliği kadar kaydırır
+// Kendi yumuşak kaydırmamız: tarayıcının "smooth" kaydırması bazı ortamlarda çalışmıyor; mıknatıs (snap) animasyon boyunca kapalı
+function seritKaydir(yon) {
+  const c = $('#chips'), bas = c.scrollLeft, hedef = Math.max(0, Math.min(c.scrollWidth - c.clientWidth, bas + yon * c.clientWidth * 0.8)), t0 = performance.now();
+  c.style.scrollSnapType = 'none'; c.style.scrollBehavior = 'auto';
+  const adim = now => { const k = Math.min(1, (now - t0) / 380), e = 1 - Math.pow(1 - k, 3); c.scrollLeft = bas + (hedef - bas) * e;
+    if (k < 1) requestAnimationFrame(adim); else { c.style.scrollSnapType = ''; c.style.scrollBehavior = ''; } };
+  requestAnimationFrame(adim);
+}
+document.getElementById('seritSol').onclick = () => seritKaydir(-1);
+document.getElementById('seritSag').onclick = () => seritKaydir(1);
 function renderHud() {
   const L = levelOf(player.xp);
   $('#hud').innerHTML = `<div class="lvl"><div class="lvlBadge">${L.lv}</div><div class="lvlInfo"><b>Seviye ${L.lv} Ressam</b>
@@ -2307,6 +2329,10 @@ function renderChips() {
     ...Object.entries(CATS).filter(([k]) => k !== 'photo').map(([k, v]) => [k, ...v])];
   $('#chips').innerHTML = list.map(([k, t, e, g1, g2]) => `<button class="tile ${filter === k ? 'on' : ''}" data-f="${k}" style="--g1:${g1};--g2:${g2}"><span class="em">${e}</span>${t}</button>`).join('');
   $('#chips').querySelectorAll('.tile').forEach(b => b.onclick = () => { filter = b.dataset.f; Sound.tone(660, 0.06, 'sine', 0.08); renderLibrary(); });
+  // seçili kutu şeritte görünür kalsın; kaydırma konumu yeniden çizimde korunur
+  const ch = $('#chips'); if (RG.seritX != null) ch.scrollLeft = RG.seritX;
+  ch.onscroll = () => { RG.seritX = ch.scrollLeft; };
+  const sec = ch.querySelector('.tile.on'); if (sec && RG.seritX == null) sec.scrollIntoView({ inline: 'center', block: 'nearest' });
 }
 function cardHTML(it) {
   const p = loadProgress(it.key), pct = p && p.total ? Math.round(p.filled.length / p.total * 100) : 0, done = pct === 100;
