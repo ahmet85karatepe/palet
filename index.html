@@ -486,6 +486,52 @@
   .sozlesme summary::after { content:'›'; font-size:22px; line-height:1; color:var(--accent); transition:transform .2s; }
   .sozlesme[open] summary::after { transform:rotate(90deg); }
   .sozlesme #consentText { border:0; border-top:1px solid var(--line); border-radius:0 0 12px 12px; max-height:44vh; }
+
+  /* =====================================================================================================
+     TEMA: GÜNDÜZ — sıcak açık zemin, aynı turuncu vurgu. body.gunduz ile açılır (ayarlarda Gece / Gündüz).
+     ===================================================================================================== */
+  body.gunduz { --bg:#f5f0e9; --bg2:#efe8de; --surface:#ffffff; --surface2:#f6f1ea; --surface3:#ebe3d8; --line:#e3d9cb;
+    --text:#2b221a; --muted:#8a7d70; --accentSoft:#ff8a3d1c; color-scheme:light; }
+  body.gunduz #library { background:radial-gradient(1200px 500px at 85% -10%, #ff8a3d1f, transparent 60%), var(--bg); }
+  body.gunduz .hero { background:linear-gradient(180deg,#fffaf4,#f7f1e9); }
+  body.gunduz .hud, body.gunduz .thumb { box-shadow:0 10px 30px #6b4a2a14; }
+  body.gunduz #paint { background:radial-gradient(900px 600px at 50% 40%, #efe7dc, var(--bg)); }
+  body.gunduz .titlePill, body.gunduz #hudTop .candy, body.gunduz #zoomCtl .candy, body.gunduz #coopChip { background:#ffffffe6; }
+  body.gunduz .titlePill, body.gunduz #hudTop .candy:not(#hint), body.gunduz #zoomCtl .candy { box-shadow:inset 0 0 0 1px var(--line), 0 8px 24px #6b4a2a1a; }
+  body.gunduz #dock { background:#fbf8f3f2; }
+  body.gunduz #menu, body.gunduz #toast, body.gunduz #libToast, body.gunduz .msgCard { box-shadow:0 18px 40px #6b4a2a22; }
+  body.gunduz .modal { background:#2b221a59; }
+  body.gunduz .sheet { box-shadow:0 30px 80px #6b4a2a33; }
+  body.gunduz #busy { background:#2b221a66; } body.gunduz #busy div { box-shadow:0 30px 80px #6b4a2a33; }
+  body.gunduz #doneImg, body.gunduz #prevArt { box-shadow:0 14px 36px #6b4a2a22; }
+  body.gunduz .likeTag { background:#ffffffe6; color:#d1365a; }
+  body.gunduz .candy.purple, body.gunduz .candy.white { color:var(--text); }
+  body.gunduz .stars .off { color:#e0d5c6; } body.gunduz .bigStars span { color:#e6dccf; }
+  body.gunduz .sw.sel { box-shadow:inset 0 0 0 1px #0000002e, 0 0 0 3px var(--bg), 0 0 0 5px var(--accent); }
+  body.gunduz #combo { text-shadow:0 6px 18px #6b4a2a33; }
+  #temaBtn { min-width:46px; }
+
+  /* ---------- Rastgele: kaydırmalı kart alanı (daha önce boyanmamış resimler) ---------- */
+  #rastgele { margin:26px 0 0; }
+  #rastgele .rhead { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+  #rastgele h2 { margin:0; } #rastgele .sub { margin:0; }
+  .rsahne { position:relative; height:clamp(290px, 44vw, 420px); margin-top:10px; overflow:hidden; touch-action:pan-y; cursor:grab; }
+  .rsahne.sur { cursor:grabbing; }
+  .rkart { position:absolute; left:50%; top:6px; width:clamp(200px, 34vw, 320px); will-change:transform;
+    transition:transform .5s cubic-bezier(.2,.85,.25,1), opacity .5s, filter .5s; }
+  .rsahne.sur .rkart { transition:none; }
+  .rkart .rimg { aspect-ratio:1; border-radius:18px; overflow:hidden; background:var(--surface); border:1px solid var(--line);
+    box-shadow:0 18px 44px #0008; display:grid; place-items:center; }
+  .rkart.orta .rimg { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent), 0 22px 50px #ff7a2a33; }
+  .rkart img, .rkart canvas { width:100%; height:100%; object-fit:cover; display:block; pointer-events:none; }
+  .rkart .rt { text-align:center; font-weight:650; margin-top:10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .rkart .rs { text-align:center; color:var(--muted); font-size:12px; margin-top:2px; }
+  .rkart:not(.orta) .rt, .rkart:not(.orta) .rs { opacity:0; }
+  .rok { position:absolute; top:calc(50% - 40px); z-index:20; width:44px; height:44px; border-radius:50%; font-size:22px; line-height:1;
+    background:var(--surface2); color:var(--text); box-shadow:inset 0 0 0 1px var(--line), 0 8px 20px #0006; }
+  .rok.sol { left:6px; } .rok.sag { right:6px; }
+  body.gunduz .rkart .rimg { box-shadow:0 14px 36px #6b4a2a26; } body.gunduz .rok { box-shadow:inset 0 0 0 1px var(--line), 0 8px 20px #6b4a2a22; }
+  @media (hover:none) { .rok { display:none; } }
 </style>
 </head>
 <body>
@@ -497,15 +543,16 @@
       <button class="ver" id="verBtn" title="Güncellemeleri denetle"></button>
       <span class="spacer"></span>
       <button class="candy green hidden" id="updateBtn">🆕 Güncelleme var – Güncelle</button>
+      <button class="candy white" id="temaBtn" title="Gece / Gündüz">🌙</button>
       <button class="candy white" id="dlAll" title="Bütün resimleri cihaza indir">⬇ Hepsini indir</button>
       <button class="candy white hidden" id="accBtn" title="Hesabın"></button>
       <button class="candy purple" id="friendsBtn">👥 Arkadaşlar</button>
       <button class="candy purple" id="joinOpen">🔑 Oda Katıl</button>
-      <button class="candy orange" id="openPhoto">📷 Fotoğrafını Boya</button>
     </div>
   </header>
   <div class="hud" id="hud"></div>
   <div class="wrap">
+    <section id="rastgele" class="hidden"></section>
     <div class="tiles" id="chips"></div>
     <div id="libContent"></div>
   </div>
@@ -529,6 +576,7 @@
     <div id="menu" class="hidden">
       <h4>Doku</h4>
       <div class="seg" id="texSeg"><button data-v="none">Düz</button><button data-v="paper">Kağıt</button><button data-v="watercolor">Suluboya</button></div>
+      <button class="tog" data-k="gunduz">☀️ Gündüz modu<span class="sw2"></span></button>
       <button class="tog" data-k="sound">🔊 Ses efektleri<span class="sw2"></span></button>
       <button class="tog" data-k="pencilOnly">✏️ Sadece kalemle boya<span class="sw2"></span></button>
       <button class="tog" data-k="lefty">🫲 Solak modu<span class="sw2"></span></button>
@@ -916,14 +964,14 @@ etmiş olursunuz. Onay vermemeniz hâlinde Palet'i kullanamazsınız.</p>
 <script>
 const SVGS = {};
 // Büyük (fabrikada üretilmiş) şablonlar ayrı dosya: yalnızca açılınca indirilir, sonra cihazda önbellekte kalır
-const SVG_FILES = [{"name": "hayvan-bahcedeki-kopek", "title": "Bahçedeki Köpek", "src": "hayvan-bahcedeki-kopek.svg?h=de483658be", "size": 2060637, "prev": "o-hayvan-bahcedeki-kopek.jpg?h=5d03492f31", "thumb": "k-hayvan-bahcedeki-kopek.jpg?h=89c78e268d", "ink": true}, {"name": "hayvan-kelebekli-kopek", "title": "Kelebekli Köpek", "src": "hayvan-kelebekli-kopek.svg?h=ed984c82bf", "size": 2008067, "prev": "o-hayvan-kelebekli-kopek.jpg?h=30b2ee45b2", "thumb": "k-hayvan-kelebekli-kopek.jpg?h=398eb781e7", "ink": true}];
+const SVG_FILES = [{"name": "doga-denizalti-macerasi", "title": "Denizaltı Macerası", "src": "doga-denizalti-macerasi.svg?h=1551bd13b1", "size": 2482682, "prev": "o-doga-denizalti-macerasi.jpg?h=670fe0d282", "thumb": "k-doga-denizalti-macerasi.jpg?h=5a82ced36c", "ink": true}, {"name": "hayvan-bahcedeki-kopek", "title": "Bahçedeki Köpek", "src": "hayvan-bahcedeki-kopek.svg?h=de483658be", "size": 2060637, "prev": "o-hayvan-bahcedeki-kopek.jpg?h=5d03492f31", "thumb": "k-hayvan-bahcedeki-kopek.jpg?h=89c78e268d", "ink": true}, {"name": "hayvan-kaplumbaga-ve-harabeler", "title": "Kaplumbağa ve Harabeler", "src": "hayvan-kaplumbaga-ve-harabeler.svg?h=581d34c6db", "size": 3022033, "prev": "o-hayvan-kaplumbaga-ve-harabeler.jpg?h=a89e14931b", "thumb": "k-hayvan-kaplumbaga-ve-harabeler.jpg?h=fc342078fd", "ink": true}, {"name": "hayvan-kelebekli-kopek", "title": "Kelebekli Köpek", "src": "hayvan-kelebekli-kopek.svg?h=ed984c82bf", "size": 2008067, "prev": "o-hayvan-kelebekli-kopek.jpg?h=30b2ee45b2", "thumb": "k-hayvan-kelebekli-kopek.jpg?h=398eb781e7", "ink": true}, {"name": "mimari-firin-sokagi", "title": "Fırın Sokağı", "src": "mimari-firin-sokagi.svg?h=3c72fa1420", "size": 3135083, "prev": "o-mimari-firin-sokagi.jpg?h=c3482ca0db", "thumb": "k-mimari-firin-sokagi.jpg?h=7381193c8e", "ink": true}, {"name": "ozel-buz-ejderhasi", "title": "Buz Ejderhası", "src": "ozel-buz-ejderhasi.svg?h=a54d4a03b3", "size": 2259348, "prev": "o-ozel-buz-ejderhasi.jpg?h=39bcbf3050", "thumb": "k-ozel-buz-ejderhasi.jpg?h=405d34a2f8", "ink": true}, {"name": "ozel-gol-macerasi", "title": "Göl Macerası", "src": "ozel-gol-macerasi.svg?h=d92602f40c", "size": 2321220, "prev": "o-ozel-gol-macerasi.jpg?h=6163a56561", "thumb": "k-ozel-gol-macerasi.jpg?h=872feadb05", "ink": true}, {"name": "ozel-havuz-basinda", "title": "Havuz Başında", "src": "ozel-havuz-basinda.svg?h=653054515a", "size": 1315338, "prev": "o-ozel-havuz-basinda.jpg?h=799497edca", "thumb": "k-ozel-havuz-basinda.jpg?h=3a2a228e04", "ink": true}, {"name": "ozel-iskelede-yaz", "title": "İskelede Yaz", "src": "ozel-iskelede-yaz.svg?h=7824ebff29", "size": 1328930, "prev": "o-ozel-iskelede-yaz.jpg?h=61ab79f4f6", "thumb": "k-ozel-iskelede-yaz.jpg?h=c339e2482a", "ink": true}, {"name": "ozel-kamp-atesi", "title": "Kamp Ateşi", "src": "ozel-kamp-atesi.svg?h=d951cb82bd", "size": 2436466, "prev": "o-ozel-kamp-atesi.jpg?h=0f3e6cae4e", "thumb": "k-ozel-kamp-atesi.jpg?h=90d31935d3", "ink": true}, {"name": "ozel-plajda-bir-gun", "title": "Plajda Bir Gün", "src": "ozel-plajda-bir-gun.svg?h=130069067b", "size": 972911, "prev": "o-ozel-plajda-bir-gun.jpg?h=6b5304794d", "thumb": "k-ozel-plajda-bir-gun.jpg?h=357ea37afc", "ink": true}, {"name": "ozel-portal-macerasi", "title": "Portal Macerası", "src": "ozel-portal-macerasi.svg?h=bd62c2f947", "size": 1835734, "prev": "o-ozel-portal-macerasi.jpg?h=1f8fd61974", "thumb": "k-ozel-portal-macerasi.jpg?h=e3b3a75e96", "ink": true}, {"name": "ozel-sahil-keyfi", "title": "Sahil Keyfi", "src": "ozel-sahil-keyfi.svg?h=1794f2c342", "size": 1855993, "prev": "o-ozel-sahil-keyfi.jpg?h=a1bf02f406", "thumb": "k-ozel-sahil-keyfi.jpg?h=a050ac6280", "ink": true}, {"name": "ozel-sahilde-spor-araba", "title": "Sahilde Spor Araba", "src": "ozel-sahilde-spor-araba.svg?h=db3e4c6c01", "size": 2706481, "prev": "o-ozel-sahilde-spor-araba.jpg?h=e459ec8f9a", "thumb": "k-ozel-sahilde-spor-araba.jpg?h=9cdcf85953", "ink": true}, {"name": "ozel-supurgeli-mac", "title": "Süpürgeli Maç", "src": "ozel-supurgeli-mac.svg?h=3d16940996", "size": 1400049, "prev": "o-ozel-supurgeli-mac.jpg?h=1ecdaaeaa6", "thumb": "k-ozel-supurgeli-mac.jpg?h=aca3821988", "ink": true}, {"name": "uzay-roket-firlatma", "title": "Roket Fırlatma", "src": "uzay-roket-firlatma.svg?h=8f14b194cb", "size": 1680612, "prev": "o-uzay-roket-firlatma.jpg?h=3280d48c89", "thumb": "k-uzay-roket-firlatma.jpg?h=8c380039ca", "ink": true}];
 // Şablonların bir önceki yayınlanmış hâli: sürüme sabitlenmemiş eski yarım boyamalar bununla devam eder
 const ONCEKI = {};
 // Son güncellemeyle gelen görseller: kartlarında YENİ yazar
-const YENI = new Set(["hayvan-bahcedeki-kopek", "hayvan-kelebekli-kopek"]);
+const YENI = new Set(["doga-denizalti-macerasi", "hayvan-kaplumbaga-ve-harabeler", "mimari-firin-sokagi", "ozel-buz-ejderhasi", "ozel-gol-macerasi", "ozel-havuz-basinda", "ozel-iskelede-yaz", "ozel-kamp-atesi", "ozel-plajda-bir-gun", "ozel-portal-macerasi", "ozel-sahil-keyfi", "ozel-sahilde-spor-araba", "ozel-supurgeli-mac", "uzay-roket-firlatma"]);
 const isNew = it => !!it && YENI.has(it.key.slice(it.key.indexOf(':') + 1));
 const ARTS = [];
-const APP_VERSION = '1.4.26';
+const APP_VERSION = '1.4.27';
 </script>
 <script>
 'use strict';
@@ -2024,6 +2072,16 @@ const Sound = {
 const settings = Object.assign({ texture: 'none', pencilOnly: false, lefty: false, sound: true, realPhoto: false, penSeen: false },
   JSON.parse(localStorage.getItem('palet:settings') || '{}'));
 const saveSettings = () => localStorage.setItem('palet:settings', JSON.stringify(settings));
+/* Gece / Gündüz: ilk açılışta cihazın açık/koyu ayarını izler; kullanıcı seçince o seçim hatırlanır. */
+if (settings.gunduz === undefined) settings.gunduz = !!(window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches);
+function temaUygula() {
+  document.body.classList.toggle('gunduz', !!settings.gunduz);
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = settings.gunduz ? '#f5f0e9' : '#121110';
+  const b = document.getElementById('temaBtn'); if (b) { b.textContent = settings.gunduz ? '☀️' : '🌙'; b.title = settings.gunduz ? 'Gündüz modu (gece için dokun)' : 'Gece modu (gündüz için dokun)'; }
+  try { if (T) dirty = true; } catch (e) { } // tuval henüz kurulmadıysa (ilk açılış) atla
+}
+temaUygula();
+document.getElementById('temaBtn').onclick = () => { settings.gunduz = !settings.gunduz; saveSettings(); temaUygula(); if (typeof syncMenu === 'function') syncMenu(); };
 const player = Object.assign({ xp: 0, hints: 5, fills: 0, done: 0, stars: 0 }, JSON.parse(localStorage.getItem('palet:player') || '{}'));
 // Kayıt değişince çağrılır (Social, yönetici özetini güncellemek için bağlanır)
 let onSaveHook = null;
@@ -2162,6 +2220,79 @@ function renderArt(t, longSide, filledArr, withDetail) {
 }
 
 /* ================================================================ Kütüphane */
+/* ================================================================ Rastgele (kaydırmalı kartlar)
+   Kullanıcının daha önce bitirmediği ve yarım bırakmadığı resimlerden karışık bir sıra. Ortadaki kart büyük;
+   sola kaydırınca sağdan yeni kart gelir (sonsuz döner). Ortadaki karta dokununca önizleme açılır. */
+const RG = { sira: [], merkez: 0, els: new Map(), dx: 0 };
+const rgHavuz = () => catalog.filter(it => !it.key.startsWith('art:') && !it.fresh && !(loadProgress(it.key) || {}).filled?.length);
+function rgKaristir(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function renderRastgele() {
+  const kutu = $('#rastgele'); if (!kutu) return;
+  if (filter !== 'all') { kutu.classList.add('hidden'); return; }
+  const havuz = rgHavuz(), anahtar = new Set(havuz.map(i => i.key));
+  // sıradaki geçersizleri (boyanmaya başlananlar) çıkar, yenileri karışık ekle; ortadaki kart mümkünse yerinde kalsın
+  const onceki = RG.sira[((RG.merkez % RG.sira.length) + RG.sira.length) % (RG.sira.length || 1)];
+  RG.sira = RG.sira.filter(k => anahtar.has(k));
+  RG.sira.push(...rgKaristir(havuz.map(i => i.key).filter(k => !RG.sira.includes(k))));
+  if (!RG.sira.length) { kutu.classList.add('hidden'); return; }
+  kutu.classList.remove('hidden');
+  if (!kutu.querySelector('.rsahne')) {
+    kutu.innerHTML = `<div class="rhead"><h2>🎲 Rastgele</h2><p class="sub">Daha önce boyamadığın resimler · kaydır, beğendiğine dokun</p></div>
+      <div class="rsahne"><button class="rok sol" aria-label="Önceki">‹</button><button class="rok sag" aria-label="Sonraki">›</button></div>`;
+    rgOlaylar(kutu.querySelector('.rsahne'));
+  }
+  if (onceki && RG.sira.includes(onceki)) RG.merkez = RG.sira.indexOf(onceki);
+  RG.els.forEach(e => e.remove()); RG.els.clear();
+  rgYerles(false);
+}
+const rgItem = p => { const n = RG.sira.length, k = RG.sira[((p % n) + n) % n]; return catalog.find(i => i.key === k); };
+function rgKart(p) {
+  const it = rgItem(p), e = document.createElement('div'); e.className = 'rkart';
+  e.innerHTML = `<div class="rimg"></div><div class="rt">${it.title}</div><div class="rs">${CATS[it.category] ? CATS[it.category][1] + ' ' + CATS[it.category][0] : ''}</div>`;
+  const kutu = e.querySelector('.rimg');
+  if (it.thumb) { const im = new Image(); im.src = it.thumb; im.alt = ''; kutu.appendChild(im); }
+  else setTimeout(() => { try { const t = getTemplate(it); if (t && e.isConnected) kutu.appendChild(renderArt(t, 420, null, false)); } catch (err) { } }, 30);
+  e.onclick = () => { if (RG.surukledi) return; const o = p - RG.merkez; if (o === 0) { Sound.tone(880, 0.07, 'sine', 0.08); openPreview(it); } else rgGit(o); };
+  return e;
+}
+function rgYerles(anim = true) {
+  const sahne = $('#rastgele .rsahne'); if (!sahne) return;
+  const yeni = new Set();
+  for (let o = -2; o <= 2; o++) { const p = RG.merkez + o; yeni.add(p);
+    if (!RG.els.has(p)) { const e = rgKart(p); e.style.transition = 'none'; rgKonum(e, o + Math.sign(o || 1), 0); sahne.appendChild(e); RG.els.set(p, e); void e.offsetWidth; e.style.transition = ''; } }
+  RG.els.forEach((e, p) => {
+    const o = p - RG.merkez;
+    if (!yeni.has(p)) { rgKonum(e, o, RG.dx); setTimeout(() => { if (!RG.els.get(p) || Math.abs(p - RG.merkez) > 2) { e.remove(); RG.els.delete(p); } }, anim ? 520 : 0); }
+    else rgKonum(e, o, RG.dx);
+    e.classList.toggle('orta', o === 0);
+  });
+}
+function rgKonum(e, o, dx) {
+  const sahne = $('#rastgele .rsahne'), w = e.offsetWidth || 260, adim = w * 0.78;
+  const s = o === 0 ? 1 : Math.abs(o) === 1 ? 0.8 : 0.66;
+  e.style.transform = `translateX(calc(-50% + ${o * adim + dx}px)) scale(${s})`;
+  e.style.opacity = Math.abs(o) >= 2 ? 0 : o === 0 ? 1 : 0.55;
+  e.style.zIndex = 10 - Math.abs(o); e.style.filter = o === 0 ? 'none' : 'saturate(.7)';
+}
+function rgGit(n) { RG.merkez += n; RG.dx = 0; Sound.tone(660 + 40 * Math.sign(n), 0.05, 'sine', 0.05); rgYerles(); }
+function rgOlaylar(sahne) {
+  sahne.querySelector('.sol').onclick = ev => { ev.stopPropagation(); rgGit(-1); };
+  sahne.querySelector('.sag').onclick = ev => { ev.stopPropagation(); rgGit(1); };
+  let bas = null;
+  sahne.addEventListener('pointerdown', e => { if (e.target.closest('.rok')) return; bas = { x: e.clientX, y: e.clientY, id: e.pointerId }; RG.dx = 0; });
+  sahne.addEventListener('pointermove', e => { if (!bas || e.pointerId !== bas.id) return;
+    const dx = e.clientX - bas.x;
+    if (!sahne.classList.contains('sur') && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - bas.y)) { sahne.classList.add('sur'); try { sahne.setPointerCapture(e.pointerId); } catch (er) { } }
+    if (sahne.classList.contains('sur')) { RG.dx = dx; RG.els.forEach((el, p) => rgKonum(el, p - RG.merkez, dx)); } });
+  const bit = e => { if (!bas || e.pointerId !== bas.id) return; bas = null;
+    if (!sahne.classList.contains('sur')) return; sahne.classList.remove('sur');
+    RG.surukledi = true; setTimeout(() => { RG.surukledi = false; }, 0); // sürüklemeyi bitiren "tıklama" kart açmasın
+    const w = (sahne.querySelector('.rkart.orta') || {}).offsetWidth || 260, dx = RG.dx;
+    if (dx < -w * 0.18) rgGit(Math.max(1, Math.round(-dx / (w * 0.78)))); else if (dx > w * 0.18) rgGit(-Math.max(1, Math.round(dx / (w * 0.78))));
+    else { RG.dx = 0; rgYerles(); } };
+  sahne.addEventListener('pointerup', bit); sahne.addEventListener('pointercancel', bit);
+  addEventListener('resize', () => rgYerles(false));
+}
 function renderHud() {
   const L = levelOf(player.xp);
   $('#hud').innerHTML = `<div class="lvl"><div class="lvlBadge">${L.lv}</div><div class="lvlInfo"><b>Seviye ${L.lv} Ressam</b>
@@ -2173,7 +2304,7 @@ function renderHud() {
 }
 function renderChips() {
   const list = [['all', 'Tümü', '✨', '#ffb36b', '#ff4f9a'], ['progress', 'Devam Eden', '⏳', '#9f86ff', '#5236c9'], ['done', 'Bitti', IKON.bitti, '#5ee0a0', '#16a34a'],
-    ...Object.entries(CATS).map(([k, v]) => [k, ...v])];
+    ...Object.entries(CATS).filter(([k]) => k !== 'photo').map(([k, v]) => [k, ...v])];
   $('#chips').innerHTML = list.map(([k, t, e, g1, g2]) => `<button class="tile ${filter === k ? 'on' : ''}" data-f="${k}" style="--g1:${g1};--g2:${g2}"><span class="em">${e}</span>${t}</button>`).join('');
   $('#chips').querySelectorAll('.tile').forEach(b => b.onclick = () => { filter = b.dataset.f; Sound.tone(660, 0.06, 'sine', 0.08); renderLibrary(); });
 }
@@ -2200,7 +2331,7 @@ function refreshLikeTags() {
 }
 const newCard = (id, label) => `<button class="card new" id="${id}"><div class="thumb"><span class="big">✨</span>${label}</div><div class="t">Sınırsız · cihazda üretilir</div></button>`;
 function renderLibrary() {
-  renderHud(); renderChips();
+  renderHud(); renderChips(); renderRastgele();
   const sec = (title, sub, items, extra = '') => items.length || extra ? `<h2>${title}</h2><p class="sub">${sub}</p><div class="grid">${extra}${items.map(cardHTML).join('')}</div>` : '';
   // Biten eserler kendi kategorilerinden çıkıp "Bitti" klasöründe durur
   const isDone = i => { const p = loadProgress(i.key); return !!(p && p.filled.length && p.filled.length >= p.total); };
@@ -2218,7 +2349,6 @@ function renderLibrary() {
     html += sec('🏵️ Sonsuz Mandala', 'Her dokunuşta yepyeni bir mandala', inCat('mandala'), newCard('newMandala', 'Yeni Mandala'));
     html += sec('🔷 Sonsuz Geometrik', 'Küpler ve kaleydoskoplar', inCat('geometric'), newCard('newGeo', 'Yeni Desen'));
     for (const c of Object.keys(URET)) html += sec(CATS[c][1] + ' Sonsuz ' + CATS[c][0], 'Her dokunuşta yepyeni bir desen', inCat(c), newCard('yeni-' + c, 'Yeni ' + CATS[c][0]));
-    html += sec('📷 Fotoğraflarım', 'Kendi fotoğrafını 4K boyama sayfasına çevir', notDone(photoTemplates), newCard('newPhoto', '📷 Fotoğrafını Boya'));
     html += sec(IKON.bitti + ' Bitti', 'Tamamladığın eserler', finished);
   } else if (filter === 'progress') html += (sec('⏳ Devam Edenler', 'Kaldığın yerden devam et', progress).replace('</p>', '</p>' + clearBtn)) || '<p class="sub" style="margin-top:30px">Henüz devam eden bir eser yok. Hadi bir tane seç! 🎨</p>';
   else if (filter === 'done') html += sec(IKON.bitti + ' Bitti', 'Tamamladığın eserler', finished) || '<p class="sub" style="margin-top:30px">Henüz bitmiş bir eser yok. İlk eserini bitir! 🏆</p>';
@@ -2256,7 +2386,7 @@ function renderLibrary() {
   const bind = (id, fn) => { const el = document.getElementById(id); if (el) el.onclick = fn; };
   const fresh = (prefix, title, maker) => { const s = 1000 + Math.floor(Math.random() * 900000);
     const cat = prefix === 'mandala:' ? 'mandala' : prefix === 'geo:' ? 'geometric' : prefix.slice(0, -1);
-    const it = { key: prefix + s, category: cat, title: title(s), build: () => maker(s) }; catalog.push(it); openItem(it); };
+    const it = { key: prefix + s, category: cat, title: title(s), build: () => maker(s), fresh: true }; catalog.push(it); openItem(it); };
   for (const [c, [pre, ad, fn]] of Object.entries(URET)) bind('yeni-' + c, () => fresh(pre, s => ad + s, fn));
   bind('newMandala', () => fresh('mandala:', s => 'Mandala #' + s, makeMandala));
   bind('newGeo', () => fresh('geo:', s => (s % 2 ? 'Kaleydoskop #' : 'Küpler #') + s, makeGeometric));
@@ -2608,7 +2738,7 @@ function draw(now, clip) {
     ctx.save(); ctx.beginPath(); ctx.rect(sx0, sy0, sx1 - sx0, sy1 - sy0); ctx.clip(); ctx.clearRect(sx0, sy0, sx1 - sx0, sy1 - sy0);
   } else ctx.clearRect(0, 0, W, H);
   ctx.setTransform(dpr * z, 0, 0, dpr * z, dpr * view.x, dpr * view.y);
-  ctx.shadowColor = '#000000a0'; ctx.shadowBlur = 40 * dpr; ctx.shadowOffsetY = 8 * dpr; ctx.fillStyle = '#fff';
+  ctx.shadowColor = settings.gunduz ? '#6b4a2a40' : '#000000a0'; ctx.shadowBlur = 40 * dpr; ctx.shadowOffsetY = 8 * dpr; ctx.fillStyle = '#fff';
   ctx.fillRect(0, 0, T.w, T.h); ctx.shadowColor = 'transparent'; ctx.shadowOffsetY = 0;
   ctx.save(); ctx.beginPath(); ctx.rect(0, 0, T.w, T.h); ctx.clip();
   let vx0 = -view.x / z, vy0 = -view.y / z, vx1 = vx0 + W / dpr / z, vy1 = vy0 + H / dpr / z;
@@ -2880,6 +3010,7 @@ function syncMenu() {
 $('#texSeg').querySelectorAll('button').forEach(b => b.onclick = () => { settings.texture = b.dataset.v; saveSettings(); syncMenu(); dirty = true; });
 $('#menu').querySelectorAll('.tog').forEach(b => b.onclick = () => { const k = b.dataset.k; settings[k] = !settings[k]; saveSettings(); syncMenu();
   if (k === 'lefty') { layout(); fitView(); }
+  if (k === 'gunduz') temaUygula();
   if (k === 'pencilOnly') toast(settings.pencilOnly ? '✏️ Sadece kalem boyar' : '👆 Parmak ve kalem boyar');
   dirty = true; });
 $('#doneClose').onclick = () => $('#doneModal').classList.add('hidden');
@@ -3007,7 +3138,7 @@ async function deletePhoto(it) {
 
 let photoImg = null;
 function openPhoto() { $('#photoModal').classList.remove('hidden'); }
-$('#openPhoto').onclick = openPhoto;
+// "Fotoğrafını Boya" arayüzden kaldırıldı (2026-12-20); eski fotoğraf boyamaları Devam Edenler'de görünmeye devam eder
 $('#photoCancel').onclick = () => $('#photoModal').classList.add('hidden');
 $('#photoFile').onchange = e => { const f = e.target.files[0]; if (!f) return; const url = URL.createObjectURL(f), img = new Image();
   img.onload = () => { photoImg = img; $('#photoPrev').src = url; $('#photoPrev').classList.remove('hidden'); $('#photoGo').disabled = false; }; img.src = url; };
@@ -3781,7 +3912,25 @@ const Social = (() => {
       { filled: Array.from({ length: total }, (_, i) => i), total, stars: p.stars || 3 }));
     return true;
   }
+  /* Üyeliği kapat (yönetici): hesap ve TÜM ilerleme silinir; oyuncu Palet'i tekrar kullanmak için yeni hesap açar.
+     Sunucuda: kullanıcı kaydı, kullanıcı adı, arkadaşlıklar, mesajlar, istekler, oyuncu özeti, anonim kimlik.
+     Cihazda: bütün boyamalar ve arşivleri, yedekleri (IndexedDB), fotoğraf eserleri, seviye/puan, favoriler.
+     Kalanlar: tema ve ses ayarları, sözleşme onayı (yasal kayıt), indirilmiş resim dosyaları (yalnızca önbellek). */
+  async function hesabiKapat(id) {
+    const uid = me.uid;
+    await F.remove(R(`admin/${uid}/${id}`)).catch(() => { });
+    await F.remove(R('state/' + uid)).catch(() => { });
+    await wipe().catch(() => { });
+    const KORU = new Set(['palet:settings', 'palet:consent', 'palet:consentAt', 'palet:cid', 'palet:grid']);
+    const sil = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith('palet:') && !KORU.has(k)) sil.push(k); }
+    sil.forEach(k => localStorage.removeItem(k));
+    for (const st of ['saves', 'photos']) for (const k of await IDB.keys(st).catch(() => [])) await IDB.del(st, k).catch(() => { });
+    try { if (T) { T = null; } } catch (e) { }
+    alert('Hesabın yönetici tarafından kapatıldı. Bu cihazdaki bütün boyamaların ve ilerlemen silindi.\nPalet\'i yeniden kullanmak için yeni bir hesap açman gerekiyor.');
+    location.reload();
+  }
   async function applyAdmin(id, c) {
+    if (c && c.type === 'kapat') { await hesabiKapat(id); return; }
     let msg = '';
     try {
       if (!c || typeof c !== 'object') return;

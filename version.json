@@ -1,6 +1,6 @@
 {
-  "version": "1.4.26",
-  "notes": "Yeni boyama motoru: net vektör çizgiler, çizgiden taşmayan bölgeler, koyu tema, arkadaşını boyamana çağırma, Apple Pencil iyileştirmeleri, otomatik güncelleme. Yeni resimler: Bahçedeki Köpek, Kelebekli Köpek.",
+  "version": "1.4.27",
+  "notes": "Yeni motorla yeni resimler, Rastgele kartları, gündüz/gece modu, üyelik kapatma.",
   "date": "2026-12-20",
-  "size": 4981187
+  "size": 35278822
 }
