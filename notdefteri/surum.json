@@ -1,0 +1,9 @@
+{
+  "version": "1.5.2",
+  "dosya": "app-1.5.2.asar",
+  "size": 11482152,
+  "sha256": "289383144b8af34594f1c16c68e8119e75ce539d7c7211de03fc26d0a1b5b28b",
+  "electron": "45",
+  "notlar": "Otomatik güncelleme eklendi; Palet yönetim panelinde üyelik kapatma ve küçük resimli resim seçici.",
+  "tarih": "2026-12-20"
+}
