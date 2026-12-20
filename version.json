@@ -1,6 +1,6 @@
 {
-  "version": "1.4.29",
-  "notes": "Daha hızlı boyama animasyonu, küçültürken resim hep görünür, sona doğru büyüyen rakamlar, Apple Pencil iyileştirmeleri",
+  "version": "1.4.30",
+  "notes": "Basılı tutarak numara seçme daha hızlı",
   "date": "2026-12-20",
   "size": 35080506
 }
